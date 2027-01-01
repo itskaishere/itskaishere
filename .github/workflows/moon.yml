@@ -1,0 +1,33 @@
+name: Refresh lunar phase
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: profile-moon
+jobs:
+  moon:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Refresh phase and illumination when they change
+        shell: bash
+        run: |
+          set -euo pipefail
+          script="$RUNNER_TEMP/phase.cjs"
+          cp moon.cjs "$script"
+          if [[ ! -f art/curiosity-light.svg ]]; then
+            git fetch --depth=1 origin refs/heads/profile-v38
+            git switch -c profile-v38 FETCH_HEAD
+          fi
+          node "$script"
+          git add -- art/curiosity-light.svg art/curiosity-dark.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update lunar phase and illumination"
+          git push origin "HEAD:refs/heads/$(git branch --show-current)"
