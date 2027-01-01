@@ -1,1 +1,6 @@
-<p align="center"><a href="./index.md"><picture><source media="(prefers-color-scheme: dark)" srcset="./art/index-dark.gif"><img width="37%" alt="Index · Curiosity is how I relate to the world." src="./art/index-light.gif"></picture></a><a href="./experience.md"><picture><source media="(prefers-color-scheme: dark)" srcset="./art/experience-dark.gif"><img width="26%" alt="Experience" src="./art/experience-light.gif"></picture></a><a href="./pause.md"><picture><source media="(prefers-color-scheme: dark)" srcset="./art/pause-dark.gif"><img width="37%" alt="Pause" src="./art/pause-light.gif"></picture></a></p>
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./art/curiosity-dark.png">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./art/curiosity-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="./art/curiosity-dark.gif">
+  <img width="100%" src="./art/curiosity-light.gif" alt="Curiosity is how I relate to the world.">
+</picture>
